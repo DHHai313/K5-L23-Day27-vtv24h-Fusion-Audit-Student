@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,Chi Rework track 3 f10-19 (size_drift +25% l=5.44m vs 4.35m xem tren cam01); phan con lai cua cam01 khop 1.3-1.7 px dat Release
+sequence_01,cam03,8-19,khong,1,0,SNS,Rework,Hieu chuan lai ngoai tham so cam03 tu frame 8-19 dat <= 0.5 deg (do 19.8 px ~ chay 20.5 px; 1.10 deg)
+sequence_01,cam05,,khong,0,0,,Release,0 co camera tren cam05 (trung vi 2.15-2.44 px <= 0.5 deg); cac track khop sau khi tach rieng track 3
+sequence_02,cam01,,khong,0,0,,Release,0 co tren 8 luat (trung vi 1.70-2.31 px); sequence_02 da duoc P2 kiem chung sach 100%
+sequence_02,cam03,,khong,0,0,,Release,0 co tren 8 luat; da mo f1 cam03 xac nhan track 4 (1.1 px; IoU=0.96) va track 7 (IoU=0.91) khop than xe
+sequence_02,cam05,,khong,0,0,,Release,0 co tren 8 luat (trung vi 2.07-2.50 px); sequence_02 da duoc P2 kiem chung sach 100%
+sequence_03,cam01,,khong,3,0,LBL,Rework,Chi Rework track 2 f6-9 (yaw_flip 180 deg) va track 4 & 6 f11-12 (ID swap 84 m/s xem tren cam01); ban than cam01 khop 1.71-2.19 px
+sequence_03,cam03,,khong,0,0,,Release,0 co camera tren cam03 (trung vi 1.71-2.23 px; doi chung f5 track 8 khop 1.9 px)
+sequence_03,cam05,,co,1,0,SNS,Rework,Dong bo lai timestamp cam05-LiDAR doan f0-9 (xe do track 5 khop 1.7 px vs xe chay track 8 lech 21.5 px; moving-static 9.7 px)
+sequence_04,cam01,,khong,4,0,LBL,Rework,Chi Rework track 5 f0-19 (l=9.50m; IoU=0.60 -> LBL) va xoa box ma track 90 f4-11 (0 pts; IoU=0.04 -> LBL/MDL); ngoai 2 track nay cam01 sach
+sequence_04,cam03,,khong,0,0,,Release,0 co camera (trung vi 1.79-2.92 px); track 90 ngoai khung cam03; track 5 xu ly rieng theo track
+sequence_04,cam05,,khong,0,0,,Release,0 co camera (trung vi 2.31-3.08 px); track 5 va track 90 da khoanh vung Rework rieng theo track
+sequence_05,cam01,12-19,khong,1,0,SNS,Rework,Hieu chuan lai ngoai tham so cam01 tu frame 12-19 dat <= 0.5 deg (hien lech 0.75 deg; do 13.6 px ~ chay 12.8 px)
+sequence_05,cam03,,khong,0,0,,Release,0 co camera tren hold-out (doi chung f15 cam03 khop: xe do 1.7 px; xe chay 2.3 px)
+sequence_05,cam05,,khong,2,0,LBL,Rework,Chi Rework track 3 & track 8 f14-15 (ID swap 95 & 91 m/s xem tren cam05 f15); ban than cam05 khop 1.4-1.6 px
