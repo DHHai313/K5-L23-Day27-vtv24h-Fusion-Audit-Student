@@ -1,0 +1,15 @@
+# Day 27 · ngưỡng của nhóm (Nhánh B). Mỗi dòng một lý do lấy từ track_health_01..04.csv.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: seq 02 sạch có gai nhiễu 1-2 frame (cam03 f1 gap 4.48 px, f2 3.66 px); giữ >= 3 frame (0.3 s) lọc nhiễu đơn lẻ và bắt gọn calib_step (12 frame seq01 cam03) cùng moving_only (10 frame seq03 cam05)
+moving_px: 5.5          # lý do: trên seq 02 sạch (max 4.48 px ở 1 frame) và seq 01/04 không lỗi sync (max <= 4.0 px), đặt 5.5 px nằm trên nhiễu sạch và dưới lệch đồng bộ seq03 cam05 (6.3-13.8 px, trung vị 9.7 px)
+moving_speed_ms: 2.0    # lý do: phân bố speed_ms trên 41 track tách đôi rõ rệt — 25 track đỗ <= 0.75 m/s, 16 track chạy >= 6.77 m/s; đặt 2.0 m/s nằm giữa khe trống
+size_cv: 0.05           # lý do: 38/41 track có size_cv = 0.0, 2 track đổi ID seq03 (t4, t6) có 0.0208-0.0210, chỉ seq01 t3 đạt 0.1111; đặt 0.05 nằm giữa khe gãy (2*size_cv = 10% so với 3 frame đầu)
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg = 0.0 deg, duy nhất seq03 track 2 nhảy 180.0 deg; đặt 120 deg tách rõ lật hướng ~180 deg khỏi cua bình thường trong 0.1 s
+v_max_car_ms: 35        # lý do: mọi bước chuyển bình thường trên 41 track <= 14.07 m/s (trung vị max 13.36 m/s), còn 2 track đổi ID seq03 (t4, t6) nhảy 84.4-84.5 m/s; đặt 35 m/s (~126 km/h) gấp 2.5x tốc độ thực
+no_support_frames: 3    # lý do: 40/41 track thật luôn có >= 336 điểm LiDAR/frame trên mặt đất, duy nhất seq04 track 90 có 0 điểm suốt 8 frame (4-11); đặt 3 frame (0.3 s) tránh cờ giả khi bị che khuất thoáng qua
+min_points: 10
+match_gate_px: 120
+ground_tol_m: 0.3       # lý do: (Nhánh B) đáy cuboid z-h/2 của cả 41 track nằm trong [-1.90, -1.70] m (lệch tối đa 0.10 m quanh -1.8 m); đặt 0.3 m bắt hộp lơ lửng/chìm với 0 cờ giả trên seq 02
+iou_2d_3d_min: 0.70     # lý do: (Nhánh B) best IoU 2D-3D qua 3 cam của mọi track thường >= 0.85 (seq 02 sạch >= 0.87), trong khi seq04 t5 (l=9.5m) chỉ 0.61-0.64 và ghost t90 chỉ 0.04
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, floating_box, iou_2d_3d_low]

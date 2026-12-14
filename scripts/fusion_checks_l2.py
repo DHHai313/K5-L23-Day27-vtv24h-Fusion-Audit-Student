@@ -220,6 +220,58 @@ def rule_template(ctx):
     return out
 
 
+def _bbox_iou(a, b):
+    x0, y0 = max(a[0], b[0]), max(a[1], b[1])
+    x1, y1 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, x1 - x0) * max(0.0, y1 - y0)
+    area_a = max(0.0, a[2] - a[0]) * max(0.0, a[3] - a[1])
+    area_b = max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+    return inter / max(area_a + area_b - inter, 1e-6)
+
+
+@rule("floating_box")
+def floating_box(ctx):
+    """Branch B rule 1: cuboid bottom deviates from ground plane z = -1.8 m for consecutive frames."""
+    th, out = ctx["th"], []
+    tol = th.get("ground_tol_m", 0.3)
+    min_len = th.get("no_support_frames", 3)
+    for tid, rows in ctx["tracks"].items():
+        bad = [r["frame"] for r in rows if abs((r["z"] - r["h"] / 2) - (-1.8)) > tol]
+        for start, end in runs(bad, min_len):
+            worst = max(abs((r["z"] - r["h"] / 2) - (-1.8)) for r in rows if start <= r["frame"] <= end)
+            out.append(flag(ctx, "label", "floating_box", f"|z_bot+1.8|={worst:.2f} m", "", tid, start, end))
+    return out
+
+
+@rule("iou_2d_3d_low")
+def iou_2d_3d_low(ctx):
+    """Branch B rule 2: best 2D-3D projected IoU across visible cameras falls below threshold."""
+    th, out = ctx["th"], []
+    iou_min = th.get("iou_2d_3d_min", 0.70)
+    min_len = th.get("calib_min_frames", 3)
+    size = ctx["calib"]["image_size"]
+    for tid, rows in ctx["tracks"].items():
+        bad, scores = [], {}
+        for row in rows:
+            f = row["frame"]
+            best = None
+            for cam, mounts in ctx["calib"]["cam_to_velo_by_frame"].items():
+                box = project_box(row, ctx["calib"]["intrinsic"][cam], velo_to_cam(mounts[f]), size)
+                if box is None:
+                    continue
+                dets = ctx["dets"][f].get(cam) or []
+                cam_iou = max((_bbox_iou(box, det) for det in dets), default=0.0)
+                if best is None or cam_iou > best:
+                    best = cam_iou
+            if best is not None and best < iou_min:
+                bad.append(f)
+                scores[f] = best
+        for start, end in runs(bad, min_len):
+            med = float(np.median([scores[f] for f in range(start, end + 1)]))
+            out.append(flag(ctx, "label", "iou_2d_3d_low", f"best_iou={med:.2f}", "", tid, start, end))
+    return out
+
+
 def track_health(ctx, path):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as handle:
