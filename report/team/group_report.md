@@ -42,3 +42,4 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong [qc6
   - [2A202603046_VuVanDang.md](2A202603046_VuVanDang.md) (P2)
   - [2A202603093_BuiThaoLinh.md](2A202603093_BuiThaoLinh.md) (P3)
 - Trình bày 5 slide tại [present.pdf](../../ket-qua/present.pdf) (chỉ dùng bảng, biểu đồ và sơ đồ, không dán ảnh dữ liệu hay ảnh chụp CVAT).
+- Phần cộng điểm **Xưởng tính năng CVAT** (tùy chọn, +10): 3 thẻ đề xuất và số đo trước/sau tại [cvat_features.md](../../ket-qua/cvat_features.md), công cụ chạy thật ghép Thẻ 1 + Thẻ 2 tại [cvat_doctor.py](../../ket-qua/tinh-nang/cvat_doctor.py) và bảng điều khiển tĩnh [doctor_dashboard.html](../../ket-qua/tinh-nang/doctor_dashboard.html) (rút `80` xuống `25` frame cần chú ý, giảm `68.8%`, chẩn đoán đúng `12/12` camera trên `sequence_01..04`, tốn `0` lượt mở ảnh).

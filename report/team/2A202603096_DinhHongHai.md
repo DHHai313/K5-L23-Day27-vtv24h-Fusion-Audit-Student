@@ -16,7 +16,10 @@
   - `size_cv: 0.05`: 38/41 track có `size_cv = 0.0`, 2 track đổi ID (`seq03` t4, t6) có `0.0208–0.0210`, duy nhất `seq01` track 3 bị size drift đạt `0.1111` (dài tăng 25% từ f10).
   - `v_max_car_ms: 35`: mọi bước di chuyển bình thường trên 41 track có vận tốc `<= 14.07 m/s`, còn ID swap ở `seq03` (t4, t6, f11→12) đạt `84.4–84.5 m/s`; đặt `35 m/s` gấp ~2.5× tốc độ thực để nhạy hơn với ID swap ở hold-out.
   - Bổ sung 2 luật Nhánh B trong `scripts/fusion_checks_l2.py`: `floating_box` (`ground_tol_m: 0.3`, vì mọi đáy box thật đều nằm trong `[-1.90, -1.70] m`, lệch tối đa `0.10 m` quanh `-1.8 m`) và `iou_2d_3d_low` (`iou_2d_3d_min: 0.70`, vì mọi track bình thường đều có best IoU 2D–3D `>= 0.85`, còn `seq04` t5 là `0.64` và ghost t90 là `0.04`).
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): [CHỜ BẠN MỞ CVAT SAU KHI NÂNG LÊN v2.85.0: mở `sequence_01` `cam03` frame 8 hoặc 10 (so xe đỗ track 4 với xe chạy track 7) và `sequence_01` track 3 frame 10–19, sau đó ghi rõ kết quả mắt nhìn tại đây]
+- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao):
+  - `sequence_01` / frame `10` / `cam03` / `track 4` (xe đỗ) & `track 7` (xe chạy): cờ **`calib_step` ĐÚNG** (`SNS`, `~1.10 deg`) vì trên `cam03` cả xe đỗ (`19.8 px` sang trái, `IoU=0.70`) và xe chạy (`20.5 px` sang trái, `IoU=0.56`) đều lệch tương đương nhau, trong khi `cam01` khớp (`1.3–1.7 px`).
+  - `sequence_01` / frame `15` / `cam01` / `track 3` *(ngoài khung `cam03`)*: cờ **`size_drift` ĐÚNG** (`LBL`) vì chiều dài cuboid tăng lên `l = 5.44 m` so với `4.35 m` lúc đầu (`+25.1%`), hộp chiếu rộng hơn thân xe `20.7 px` dù `380` điểm LiDAR vẫn gọn.
+  - Hold-out `sequence_05` / frame `15` / `cam01` / `track 4` (xe đỗ lệch `13.6 px`, `IoU=0.76`) & `track 7` (xe chạy lệch `12.8 px`, `IoU=0.70`): cờ **`calib_step` ĐÚNG** (`SNS`, `~0.75 deg`) trong khi `cam03` (`1.7–2.3 px`) & `cam05` (`1.4–1.6 px`) khớp.
 - Một lần đổi ý khi thấy số liệu mới: Ban đầu dự định thêm luật phát hiện hai cuboid chồng lấn 2D cho Nhánh B và đặt `moving_px` thấp hơn (`~3–4 px`). Khi kiểm tra số liệu của `sequence_02` (sequence sạch), thấy có hai xe chạy đi sát nhau ở khoảng cách `1.28 m` (f0–6) và gai `moving - static = 4.48 px` tại 1 frame đơn lẻ (`cam03` f1). Do đó đã đổi sang giữ `moving_px: 5.5` kèm `calib_min_frames: 3`, và chọn cặp luật `floating_box` + `iou_2d_3d_low` để đạt 0 cờ giả trên `sequence_02`.
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: So sánh độ lệch hình chiếu (px) của **xe đỗ** và **xe chạy** trên cùng camera, cùng đoạn frame. Nếu cả xe đỗ lẫn xe chạy đều lệch cùng một khoảng và nhảy bậc từ một frame (như `sequence_01` `cam03` f8–19: xe đỗ trung vị `18.7 px`, xe chạy `20.5 px`, ~`1.10°`) → lỗi **calibration (`SNS`)**. Nếu xe đỗ vẫn khớp (`~1.9 px`) nhưng chỉ xe chạy lệch mạnh theo hướng di chuyển (`~12.5 px` trung vị ở `sequence_03` `cam05` f0–9, xe nhanh lệch tới `58–118 px`) → lỗi **đồng bộ thời gian (`SNS`/`PRC`)**.
 
@@ -26,7 +29,8 @@
   - `ket-qua/track_health_01.csv` … `ket-qua/track_health_04.csv` (chạy `labkit --health` và phân tích phân bố 41 track).
   - `ket-qua/thresholds.yaml` (chốt đầy đủ ngưỡng Nhánh B kèm `# lý do:` từ phân bố 4 sequence).
   - `scripts/fusion_checks_l2.py` (bổ sung 2 luật Nhánh B `floating_box` và `iou_2d_3d_low`).
-  - `ket-qua/flags_01.csv` … `ket-qua/flags_04.csv` (chạy bộ kiểm tra; cập nhật cột `checked`/`correct` theo nhật ký CVAT của nhóm).
+  - `ket-qua/audit_log.csv` (5 lượt xác nhận của `P1` ở dòng 2–4 cho `sequence_01` và dòng 14–15 cho hold-out `sequence_05`).
+  - `ket-qua/flags_01.csv` … `ket-qua/flags_04.csv` (chạy bộ kiểm tra; đã hoàn tất cột `checked`/`correct` khớp `10/10` với `audit_log.csv`).
   - `ket-qua/flags_holdout.csv` (chạy đúng 1 lần trên `sequence_05` sau khi gắn tag `lock-d27`, không sửa ngưỡng: bắt 3 cờ — `calib_step` trên `cam01` f12–19 `0.75 deg` [xe đỗ 13.40 px ≈ xe chạy 12.41 px → `SNS`], và `implied_speed` trên `track 3` `95 m/s` + `track 8` `91 m/s` tại f14→15 [ID swap → `LBL`], 0 cờ giả).
 - Sử dụng công cụ AI hỗ trợ kỹ thuật: Chỉ sử dụng trên mã nguồn và số liệu bảng/JSON (không đưa ảnh vào); đã tự kiểm tra lại bằng `tests/test_labkit.py`, `labkit --checkpoint` và đối chiếu trực tiếp trên CVAT local.
 
