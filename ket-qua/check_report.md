@@ -2,15 +2,25 @@
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | sequence_01 | 1 | | | | | cam03 f8–19 (`1.10 deg`) |
-| moving_only | sequence_03 | 1 | | | | | cam05 f0–9 (`moving-static 9.7 px`) |
-| size_plausible | sequence_04 | 1 | | | | | track 5 f0–19 (`l=9.50 m`) |
-| size_drift | sequence_01 | 1 | | | | | track 3 f10–19 (`+25% vs first frames`) |
-| yaw_flip | sequence_03 | 1 | | | | | track 2 f6–9 (`heading jump 180°`) |
-| implied_speed | sequence_03 | 2 | | | | | track 4 & track 6 f11–12 (`84 m/s`, nghi ID swap) |
-| no_support | sequence_04 | 1 | | | | | track 90 f4–11 (`0 pts`, ghost box) |
+| calib_step | sequence_01 | 1 | 1 | 1 | 0 | 1/1 | cam03 f8–19 (`1.10 deg`, đối chứng t4 đỗ `19.8 px` vs t7 chạy `20.5 px`) |
+| moving_only | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | cam05 f0–9 (`moving-static 9.7 px`, đối chứng t5 đỗ `1.7 px` vs t8 chạy `21.5 px`) |
+| size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | track 5 f0–19 (`l=9.50 m`, `IoU=0.60` trên cam01) |
+| size_drift | sequence_01 | 1 | 1 | 1 | 0 | 1/1 | track 3 f10–19 (`+25% vs first frames`, `l=5.44 m` vs `4.35 m` trên cam01) |
+| yaw_flip | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | track 2 f6–9 (`heading jump 180°`, `0.0°` vs `-180.0°` trên cam01) |
+| implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | track 4 & track 6 f11–12 (`84 m/s`, xác nhận ID swap trên cam01) |
+| no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | track 90 f4–11 (`0 pts`, ghost box trên cam01) |
 | floating_box *(Nhánh B)* | 01–04 | 0 | 0 | 0 | 0 | 0/0 | 0 cờ giả; mọi đáy cuboid thật nằm trong `[-1.90, -1.70] m` |
-| iou_2d_3d_low *(Nhánh B)* | sequence_04 | 2 | | | | | track 5 (`best_iou=0.64`) & track 90 (`best_iou=0.04`); 0 cờ giả trên seq 01–03 |
+| iou_2d_3d_low *(Nhánh B)* | sequence_04 | 2 | 2 | 2 | 0 | 2/2 | track 5 (`best_iou=0.64`) & track 90 (`best_iou=0.04`); 0 cờ giả trên seq 01–03 |
+| **Tổng (`sequence_01..04`)** | **01–04** | **10** | **10** | **10** | **0** | **10/10** | Đã xem 100% cờ báo (nhiều hơn tối thiểu 3 cờ/luật nếu ≥ 3) |
+
+## Xác nhận thêm cho sequence sạch & Hold-out (`audit_log.csv`)
+
+- **Quỹ lượt mở ảnh đã dùng:** `16/30` lượt toàn nhóm (`sequence_01`: 3, `sequence_02`: 2, `sequence_03`: 5, `sequence_04`: 2, `sequence_05`: 4; mỗi `(seq, track_id)` chỉ mở `1` lượt `<= 3`).
+- **Xác thực `sequence_02` sạch (2 lượt):** Mở tại `f1 cam03` (nơi có gai nhiễu đơn frame `4.48 px`) cho xe đỗ `track 4` (`1.1 px`, `IoU=0.96`, `l=4.21 m`, `369 pts`) và xe chạy `track 7` (`8.1 px` đơn frame, `IoU=0.91`, `l=4.48 m`, `580 pts`, chạy song song `track 9` cách `1.28 m` không chồng box) — xác nhận `sequence_02` sạch `100%`, không bỏ sót lỗi.
+- **Hold-out `sequence_05` (`3/3` cờ đúng, 4 lượt):**
+  - `calib_step` (`cam01` f12–19, `0.75 deg`): đối chứng ở `f15 cam01` thấy cả xe đỗ `track 4` (`13.6 px`, `IoU=0.76`) và xe chạy `track 7` (`12.8 px`, `IoU=0.70`) cùng lệch sang trái trong khi `cam03` (`1.7–2.3 px`) và `cam05` (`1.4–1.6 px`) khớp; toàn đoạn f12–19 trên `cam01` xe đỗ trung vị `13.40 px` ≈ xe chạy `12.41 px` → **`SNS`**.
+  - `implied_speed` (`track 3` `95 m/s` & `track 8` `91 m/s` tại f14–15): mở `f15 cam05` xác nhận `track 3` nhảy từ xe đỗ `(18.91, -6.07)` sang xe chạy `(13.63, 1.77, IoU=0.96)` còn `track 8` nhảy ngược về xe đỗ `(18.88, -6.05, IoU=0.97)` → **ID swap (`LBL`)**.
+- **Tổng hợp Precision toàn bộ (`sequence_01..05`):** `13/13` cờ báo đã xem đều đúng (`10/10` ở `seq 01–04` và `3/3` ở `seq 05`).
 
 ## Sequence sạch và điều chỉnh ngưỡng
 
