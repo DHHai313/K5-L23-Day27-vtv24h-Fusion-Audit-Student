@@ -13,7 +13,7 @@ Nhóm gồm 3 thành viên (đã gộp từ 5 vai gốc, xác nhận với Coach
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | Đinh Hồng Hải | 2A202603096 | ... | P1 | Chủ repo, Người chạy lệnh & Trưởng kỹ thuật/Ngưỡng (`labkit`, `fusion_checks_l2.py`, `thresholds.yaml`, `lock-d27`) |
+|   1 | Đinh Hồng Hải | 2A202603096 | 26ai.haidh3@vinuni.edu.vn | P1 | Chủ repo, Người chạy lệnh & Trưởng kỹ thuật/Ngưỡng (`labkit`, `fusion_checks_l2.py`, `thresholds.yaml`, `lock-d27`) |
 |   2 | ... | ... | ... | P2 | Trưởng nhật ký & Phân tích kiểm định (`audit_log.csv`, giữ quỹ 30 lượt, `check_report.md`) |
 |   3 | ... | ... | ... | P3 | Trưởng QC & Điều phối (`qc6.csv`, `decision.md`, giữ giờ, 5 slide `present.pdf`, `group_report.md`) |
 

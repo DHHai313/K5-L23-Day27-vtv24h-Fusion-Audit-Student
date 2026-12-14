@@ -4,7 +4,7 @@
 
 - Họ tên: Đinh Hồng Hải
 - MSSV: 2A202603096
-- Email: [ĐIỀN EMAIL CỦA BẠN TRƯỚC KHI NỘP]
+- Email: 26ai.haidh3@vinuni.edu.vn
 - Bí danh & vai trò trong nhóm: P1 — Chủ repo, Người chạy lệnh, Trưởng kỹ thuật & Ngưỡng (`labkit`, `fusion_checks_l2.py`, `thresholds.yaml`, `lock-d27`, chạy hold-out `sequence_05`)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
