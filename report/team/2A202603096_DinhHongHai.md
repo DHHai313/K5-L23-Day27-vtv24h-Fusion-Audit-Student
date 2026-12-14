@@ -26,8 +26,8 @@
   - `ket-qua/track_health_01.csv` … `ket-qua/track_health_04.csv` (chạy `labkit --health` và phân tích phân bố 41 track).
   - `ket-qua/thresholds.yaml` (chốt đầy đủ ngưỡng Nhánh B kèm `# lý do:` từ phân bố 4 sequence).
   - `scripts/fusion_checks_l2.py` (bổ sung 2 luật Nhánh B `floating_box` và `iou_2d_3d_low`).
-  - `ket-qua/flags_01.csv` … `ket-qua/flags_04.csv` (chạy bộ kiểm tra; sẽ cập nhật cột `checked`/`correct` sau khi xác nhận trên CVAT và đẩy tag `lock-d27`).
-  - `ket-qua/flags_holdout.csv` (sẽ chạy đúng 1 lần trên `sequence_05` sau tag `lock-d27`).
+  - `ket-qua/flags_01.csv` … `ket-qua/flags_04.csv` (chạy bộ kiểm tra; cập nhật cột `checked`/`correct` theo nhật ký CVAT của nhóm).
+  - `ket-qua/flags_holdout.csv` (chạy đúng 1 lần trên `sequence_05` sau khi gắn tag `lock-d27`, không sửa ngưỡng: bắt 3 cờ — `calib_step` trên `cam01` f12–19 `0.75 deg` [xe đỗ 13.40 px ≈ xe chạy 12.41 px → `SNS`], và `implied_speed` trên `track 3` `95 m/s` + `track 8` `91 m/s` tại f14→15 [ID swap → `LBL`], 0 cờ giả).
 - Sử dụng công cụ AI hỗ trợ kỹ thuật: Chỉ sử dụng trên mã nguồn và số liệu bảng/JSON (không đưa ảnh vào); đã tự kiểm tra lại bằng `tests/test_labkit.py`, `labkit --checkpoint` và đối chiếu trực tiếp trên CVAT local.
 
 ## 4. Exit ticket (3 câu)
